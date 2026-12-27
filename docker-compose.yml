@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: sqlite:////app/data/apiwatch.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - apiwatch-data:/app/data
+
+volumes:
+  apiwatch-data:
